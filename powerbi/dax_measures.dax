@@ -1,0 +1,37 @@
+// Batting measures
+Total Runs = SUM(VW_BATTING_SUMMARY[TOTAL_RUNS])
+Balls Faced = SUM(VW_BATTING_SUMMARY[BALLS_FACED])
+Dismissals = SUM(VW_BATTING_SUMMARY[DISMISSALS])
+Not Outs = SUM(VW_BATTING_SUMMARY[NOT_OUT_INNINGS])
+Fours = SUM(VW_BATTING_SUMMARY[FOURS])
+Sixes = SUM(VW_BATTING_SUMMARY[SIXES])
+
+Batting Average = DIVIDE([Total Runs], [Dismissals])
+Batting Strike Rate = DIVIDE([Total Runs] * 100, [Balls Faced])
+
+// Bowling measures
+Wickets = SUM(VW_BOWLING_SUMMARY[WICKETS])
+Runs Conceded = SUM(VW_BOWLING_SUMMARY[RUNS_CONCEDED])
+Legal Balls = SUM(VW_BOWLING_SUMMARY[LEGAL_BALLS])
+Deliveries Bowled = SUM(VW_BOWLING_SUMMARY[DELIVERIES_BOWLED])
+
+Bowling Economy = DIVIDE([Runs Conceded] * 6, [Legal Balls])
+Bowling Average = DIVIDE([Runs Conceded], [Wickets])
+Bowling Strike Rate = DIVIDE([Deliveries Bowled], [Wickets])
+
+// Null-safe display measures
+Batting Average Display =
+IF([Dismissals] = 0, "N/A", FORMAT([Batting Average], "0.00"))
+
+Batting Strike Rate Display =
+IF([Balls Faced] = 0, "N/A", FORMAT([Batting Strike Rate], "0.00"))
+
+Bowling Economy Display =
+IF([Legal Balls] = 0, "N/A", FORMAT([Bowling Economy], "0.00"))
+
+// Tie-preserving DENSE rank; Oracle RANK may leave gaps after a tie.
+Top Batting Rank =
+RANKX(ALLSELECTED(VW_BATTING_SUMMARY[PLAYER_NAME]), [Total Runs],,DESC,Dense)
+
+Top Bowling Rank =
+RANKX(ALLSELECTED(VW_BOWLING_SUMMARY[PLAYER_NAME]), [Wickets],,DESC,Dense)

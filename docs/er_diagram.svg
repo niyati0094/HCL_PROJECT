@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="720" viewBox="0 0 1100 720">
+  <rect width="1100" height="720" fill="#f8fafc"/>
+  <style>.box{fill:#fff;stroke:#334155;stroke-width:2}.title{font:bold 18px sans-serif;fill:#0f172a}.field{font:14px monospace;fill:#334155}.pk{fill:#1d4ed8;font-weight:bold}.fk{fill:#166534;font-weight:bold}.line{stroke:#64748b;stroke-width:2;marker-end:url(#arrow)}.head{font:bold 24px sans-serif;fill:#0f172a}</style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#64748b"/></marker></defs>
+  <text x="550" y="36" text-anchor="middle" class="head">IPL Player Performance — Star Schema</text>
+  <rect x="390" y="250" width="320" height="310" rx="8" class="box"/>
+  <text x="550" y="280" text-anchor="middle" class="title">FACT_DELIVERIES</text>
+  <text x="410" y="310" class="field"><tspan class="pk">delivery_key PK</tspan></text>
+  <text x="410" y="334" class="field"><tspan class="fk">match_key FK</tspan></text>
+  <text x="410" y="358" class="field"><tspan class="fk">season_key FK</tspan></text>
+  <text x="410" y="382" class="field"><tspan class="fk">venue_key FK</tspan></text>
+  <text x="410" y="406" class="field"><tspan class="fk">batting_team_key FK</tspan></text>
+  <text x="410" y="430" class="field"><tspan class="fk">bowling_team_key FK</tspan></text>
+  <text x="410" y="454" class="field"><tspan class="fk">batter_key FK</tspan></text>
+  <text x="410" y="478" class="field"><tspan class="fk">bowler_key FK</tspan></text>
+  <text x="410" y="502" class="field">batter_runs, balls_faced</text>
+  <text x="410" y="526" class="field">is_wicket, dismissal_kind</text>
+
+  <rect x="40" y="80" width="230" height="130" rx="8" class="box"/><text x="155" y="108" text-anchor="middle" class="title">DIM_PLAYER</text><text x="60" y="138" class="field"><tspan class="pk">player_key PK</tspan></text><text x="60" y="162" class="field">player_name UK</text>
+  <rect x="830" y="80" width="230" height="130" rx="8" class="box"/><text x="945" y="108" text-anchor="middle" class="title">DIM_TEAM</text><text x="850" y="138" class="field"><tspan class="pk">team_key PK</tspan></text><text x="850" y="162" class="field">team_name UK</text>
+  <rect x="40" y="560" width="230" height="130" rx="8" class="box"/><text x="155" y="588" text-anchor="middle" class="title">DIM_MATCH</text><text x="60" y="618" class="field"><tspan class="pk">match_key PK</tspan></text><text x="60" y="642" class="field">source_match_id UK</text><text x="60" y="666" class="field"><tspan class="fk">season_key / venue_key</tspan></text>
+  <rect x="830" y="560" width="230" height="130" rx="8" class="box"/><text x="945" y="588" text-anchor="middle" class="title">DIM_VENUE</text><text x="850" y="618" class="field"><tspan class="pk">venue_key PK</tspan></text><text x="850" y="642" class="field">venue_name UK</text><text x="850" y="666" class="field">city</text>
+  <rect x="830" y="330" width="230" height="120" rx="8" class="box"/><text x="945" y="358" text-anchor="middle" class="title">DIM_SEASON</text><text x="850" y="388" class="field"><tspan class="pk">season_key PK</tspan></text><text x="850" y="412" class="field">season_name UK</text>
+
+  <line x1="270" y1="145" x2="390" y2="350" class="line"/><line x1="830" y1="145" x2="710" y2="350" class="line"/><line x1="270" y1="625" x2="390" y2="430" class="line"/><line x1="830" y1="625" x2="710" y2="430" class="line"/><line x1="830" y1="390" x2="710" y2="390" class="line"/>
+</svg>

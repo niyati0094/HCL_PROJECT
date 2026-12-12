@@ -1,0 +1,49 @@
+{
+  "pipeline": "Kaggle IPL cleaning",
+  "matches_original_rows": 1095,
+  "matches_null_counts_before_cleaning": {
+    "city": 51,
+    "player_of_match": 5,
+    "winner": 5,
+    "result_margin": 19,
+    "target_runs": 3,
+    "target_overs": 3,
+    "method": 1074
+  },
+  "matches_duplicate_rows_removed": 0,
+  "matches_team_name_values_standardized": 701,
+  "matches_clean_rows": 1095,
+  "matches_null_counts_after_cleaning": {
+    "city": 51,
+    "player_of_match": 5,
+    "winner": 5,
+    "result_margin": 19,
+    "target_runs": 3,
+    "target_overs": 3,
+    "method": 1074
+  },
+  "matches_invalid_dates": 0,
+  "deliveries_original_rows": 260920,
+  "deliveries_null_counts_before_cleaning": {
+    "extras_type": 246795,
+    "player_dismissed": 247970,
+    "dismissal_kind": 247970,
+    "fielder": 251566
+  },
+  "deliveries_duplicate_rows_removed": 0,
+  "deliveries_missing_or_invalid_ball_rows": 0,
+  "deliveries_clean_rows": 260920,
+  "deliveries_null_counts_after_cleaning": {
+    "extras_type": 246795,
+    "player_dismissed": 247970,
+    "dismissal_kind": 247970,
+    "fielder": 251566
+  },
+  "deliveries_wide_rows": 8380,
+  "deliveries_wicket_rows": 12950,
+  "batting_innings_rows": 16581,
+  "batting_innings_not_out_rows": 3684,
+  "dismissed_player_names_not_in_delivery_batter_field": [
+    "A Nel"
+  ]
+}

@@ -1,0 +1,61 @@
+erDiagram
+    DIM_SEASON ||--o{ DIM_MATCH : contains
+    DIM_VENUE ||--o{ DIM_MATCH : hosts
+    DIM_TEAM ||--o{ DIM_MATCH : "team1/team2/toss/winner"
+    DIM_MATCH ||--o{ FACT_DELIVERIES : has
+    DIM_PLAYER ||--o{ FACT_DELIVERIES : "batter/bowler/non-striker"
+    DIM_TEAM ||--o{ FACT_DELIVERIES : "batting/bowling team"
+
+    DIM_SEASON {
+        NUMBER season_key PK
+        VARCHAR2 season_name UK
+    }
+
+    DIM_MATCH {
+        NUMBER match_key PK
+        NUMBER source_match_id UK
+        NUMBER season_key FK
+        NUMBER venue_key FK
+        DATE match_date
+        VARCHAR2 match_type
+        VARCHAR2 result
+    }
+
+    DIM_VENUE {
+        NUMBER venue_key PK
+        VARCHAR2 venue_name UK
+        VARCHAR2 city
+    }
+
+    DIM_TEAM {
+        NUMBER team_key PK
+        VARCHAR2 team_name UK
+    }
+
+    DIM_PLAYER {
+        NUMBER player_key PK
+        VARCHAR2 player_name UK
+    }
+
+    FACT_DELIVERIES {
+        NUMBER delivery_key PK
+        NUMBER match_key FK
+        NUMBER season_key FK
+        NUMBER venue_key FK
+        NUMBER batting_team_key FK
+        NUMBER bowling_team_key FK
+        NUMBER batter_key FK
+        NUMBER bowler_key FK
+        NUMBER inning
+        NUMBER over_number
+        NUMBER ball_number
+        NUMBER batter_runs
+        NUMBER extra_runs
+        NUMBER total_runs
+        NUMBER balls_faced
+        NUMBER is_wide
+        NUMBER is_noball
+        NUMBER is_wicket
+        VARCHAR2 dismissal_kind
+        NUMBER missing_ball_flag
+    }

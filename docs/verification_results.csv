@@ -1,0 +1,6 @@
+player,python_runs,python_balls,python_innings,python_not_out,python_dismissals,python_average,python_strike_rate,sql_runs,sql_balls,sql_fours,sql_sixes,sql_innings,sql_dismissals,sql_not_out,sql_average,sql_strike_rate,official_runs,official_dismissals,official_average,official_strike_rate,official_source_url,official_source_date,python_sql_matches
+DA Warner,6567,4702,187,23,164,40.04,139.66,6567,4702,663,236,187,164,23,40.04,139.66,,,,,,,True
+MS Dhoni,5243,3812,228,94,134,39.13,137.54,5243,3812,363,252,228,134,94,39.13,137.54,,,,,,,True
+RG Sharma,6630,5057,252,30,222,29.86,131.11,6630,5057,599,281,252,222,30,29.86,131.11,,,,,,,True
+S Dhawan,6769,5326,222,29,193,35.07,127.09,6769,5326,768,153,222,193,29,35.07,127.09,,,,,,,True
+V Kohli,8014,6069,246,39,207,38.71,132.05,8014,6069,708,273,246,207,39,38.71,132.05,,,,,,,True
